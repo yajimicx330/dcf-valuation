@@ -1,0 +1,25 @@
+# 英伟达 (NVDA) 示例配置 —— 仅演示用法，数字不构成投资建议
+# 用法: dcf NVDA -c examples/nvda.yaml
+# 未写出的参数使用从 Yahoo Finance 抓取/推导的默认值；金额单位：百万
+
+assumptions:            # 覆盖所有情景共用的基础假设
+  beta: 1.7             # 雅虎给出的 5 年 Beta 偏高，这里手动设定
+  equity_risk_premium: 0.05
+  terminal_growth: 0.03
+
+scenarios:              # 只能是 bear / base / bull；未写的参数沿用上面的基础假设
+  bear:
+    stage1_growth: 0.12
+    terminal_growth: 0.025
+  base:
+    stage1_growth: 0.22
+  bull:
+    stage1_growth: 0.32
+    terminal_growth: 0.035
+
+settings:
+  stage1_years: 5       # 高速增长期
+  stage2_years: 5       # 线性过渡到永续增长率；0 = 两阶段模型
+  sensitivity_wacc_step: 0.01
+  sensitivity_growth_step: 0.005
+  sensitivity_size: 5
