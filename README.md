@@ -15,7 +15,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/<your-name>/dcf-valuation.git
+git clone https://github.com/yajimicx330/dcf-valuation.git
 cd dcf-valuation
 pip install -e .
 ```
